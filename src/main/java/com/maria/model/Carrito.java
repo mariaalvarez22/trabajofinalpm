@@ -1,26 +1,37 @@
 package com.maria.model;
 
+import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
-import java.io.Serializable; // AÑADIDO
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 @Component
-@SessionScope
-public class Carrito implements Serializable { // AÑADIDO Serializable
+@SessionScope(proxyMode = ScopedProxyMode.TARGET_CLASS)
+public class Carrito implements Serializable {
 
-    private static final long serialVersionUID = 1L; // Recomendado para Serializable
+
+    private static final long serialVersionUID = 1L;
     private List<ItemCarrito> items = new ArrayList<>();
 
     public List<ItemCarrito> getItems() {
         return items;
     }
 
+    // CORREGIDO: Al añadir desde el inicio, si se repite el producto, no permite superar el stock máximo
     public void agregarProducto(ItemCarrito nuevoItem) {
         for (ItemCarrito item : items) {
             if (item.getProducto().getId().equals(nuevoItem.getProducto().getId())) {
-                item.setCantidad(item.getCantidad() + nuevoItem.getCantidad());
+                int cantidadFinal = item.getCantidad() + nuevoItem.getCantidad();
+                int stockMaximo = item.getProducto().getStock();
+                
+                // Si al volver a añadir el mismo producto superamos el stock, lo clavamos en el máximo
+                if (cantidadFinal > stockMaximo) {
+                    item.setCantidad(stockMaximo);
+                } else {
+                    item.setCantidad(cantidadFinal);
+                }
                 return;
             }
         }
@@ -54,7 +65,6 @@ public class Carrito implements Serializable { // AÑADIDO Serializable
                     .sum();
     }
 
-    // Útil para poner el número de artículos en la Navbar: ${@carrito.cantidadTotal}
     public int getCantidadTotal() {
         return items.stream().mapToInt(ItemCarrito::getCantidad).sum();
     }

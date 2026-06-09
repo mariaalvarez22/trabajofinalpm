@@ -37,7 +37,7 @@ public class ProductoService {
         return productoRepository.findById(id).orElse(null);
     }
 
-    // Añadido para que PedidoService pueda guardar cambios de stock
+    // Añadido para que PedidoService y ProductoController puedan guardar cambios de stock o nuevos productos
     public void guardar(Producto p) {
         productoRepository.save(p);
     }
@@ -50,5 +50,10 @@ public class ProductoService {
         } else {
             throw new RuntimeException("No hay stock suficiente");
         }
+    }
+
+    // NUEVO: Método añadido para que el Administrador pueda eliminar artículos de la tienda
+    public void eliminar(Long id) {
+        productoRepository.deleteById(id);
     }
 }

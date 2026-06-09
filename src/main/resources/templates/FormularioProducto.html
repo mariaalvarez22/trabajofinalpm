@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Obradoiro · Cacharela Artesanía</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* MISMO ESTILO QUE O ÍNDICE */
+        :root {
+            --granate: #8B2B2C;
+            --granate-deep: #6e2122;
+            --granate-soft: rgba(139,43,44,0.08);
+            --rosa: #E4909F;
+            --negro: #1B0E00;
+            --blanco-roto: #EFEDDF;
+            --blanco-roto-2: #E6E3D2;
+            --camel: #DDC0AA;
+            --chocolate: #713F2C;
+            --blanco: #FFFFFF;
+            --ff-serif: "Instrument Serif", "Times New Roman", serif;
+            --ff-sans: "Inter", system-ui, sans-serif;
+            --borde-suave: rgba(27,14,0,0.1);
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            font-family: var(--ff-sans);
+            background: var(--blanco-roto);
+            color: var(--negro);
+            min-height: 100vh;
+            position: relative;
+            padding-top: 0;
+        }
+        
+        /* Fondo difuminado */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1549114671-717551616609?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            filter: blur(15px);
+            z-index: -2;
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(239,237,223,0.94);
+            z-index: -1;
+        }
+        
+        /* NAVBAR */
+        .navbar-obradoiro {
+            background: rgba(239,237,223,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--borde-suave);
+            padding: 15px 0;
+        }
+        
+        .marca-taller {
+            font-family: var(--ff-serif);
+            font-weight: 700;
+            color: var(--granate);
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+        
+        .marca-taller span {
+            font-family: var(--ff-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--chocolate);
+            display: inline-block;
+            margin-left: 8px;
+        }
+        
+        .tag-estado {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--granate);
+            background: var(--granate-soft);
+            padding: 6px 16px;
+            font-weight: 600;
+            border-radius: 999px;
+        }
+        
+        .tag-estado.modo-edicion {
+            color: var(--chocolate);
+            background: rgba(113,63,44,0.1);
+        }
+        
+        /* CARD */
+        .card-taller {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 4px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            padding: 40px;
+        }
+        
+        .titulo-seccion {
+            font-family: var(--ff-serif);
+            font-weight: 700;
+            color: var(--granate);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .titulo-seccion.texto-edicion {
+            color: var(--chocolate);
+        }
+        
+        .subtitulo-seccion {
+            font-family: var(--ff-serif);
+            font-style: italic;
+            color: var(--chocolate);
+            font-size: 1rem;
+        }
+        
+        /* FORMULARIOS */
+        .bloque-campo {
+            margin-bottom: 28px;
+        }
+        
+        .form-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--negro);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .form-label i {
+            color: var(--granate);
+            font-size: 0.85rem;
+        }
+        
+        .indicador-obrigatorio {
+            color: var(--granate);
+        }
+        
+        .form-control-artesano,
+        .form-select-artesano {
+            width: 100%;
+            background: var(--blanco-roto);
+            border: 1px solid var(--borde-suave);
+            border-radius: 4px;
+            padding: 12px 16px;
+            color: var(--negro);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: all 0.2s ease;
+        }
+        
+        .form-control-artesano:focus,
+        .form-select-artesano:focus {
+            outline: none;
+            border-color: var(--granate);
+            background: var(--blanco);
+            box-shadow: 0 0 0 3px rgba(139,43,44,0.1);
+        }
+        
+        .wrapper-input {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .wrapper-input .form-control-artesano {
+            padding-right: 45px;
+        }
+        
+        .wrapper-input .sufijo {
+            position: absolute;
+            right: 16px;
+            font-weight: 500;
+            color: var(--chocolate);
+            pointer-events: none;
+            font-size: 0.8rem;
+        }
+        
+        /* BOTONES */
+        .btn-artesano-principal {
+            background: var(--granate);
+            color: var(--blanco);
+            border: none;
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .btn-artesano-principal:hover {
+            background: var(--granate-deep);
+            transform: translateY(-2px);
+        }
+        
+        .btn-artesano-volver {
+            color: var(--chocolate);
+            background: transparent;
+            border: 1px solid var(--borde-suave);
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-artesano-volver:hover {
+            background: var(--granate-soft);
+            color: var(--granate);
+            border-color: var(--granate);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-danger-custom {
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border: 1px solid var(--granate);
+            color: var(--granate);
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-outline-danger-custom:hover {
+            background: var(--granate);
+            color: var(--blanco);
+            transform: translateY(-2px);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .card-taller {
+                padding: 24px;
+            }
+            .titulo-seccion {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-obradoiro mb-4">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <a class="marca-taller" th:href="@{/}">
+                cacharela<span>artesania</span>
+            </a>
+            <span th:class="${producto.id != null} ? 'tag-estado modo-edicion' : 'tag-estado'">
+                <i th:class="${producto.id != null} ? 'bi bi-pencil-square me-2' : 'bi bi-hammer me-2'"></i>
+                <span th:text="${producto.id != null} ? 'Editando Peza' : 'Novo Deseño'">Estado</span>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+            
+            <div class="card card-taller">
+                <div class="text-center mb-4">
+                    <h2 th:class="${producto.id != null} ? 'titulo-seccion texto-edicion' : 'titulo-seccion'" 
+                        th:text="${producto.id != null} ? 'Modificar Peza' : 'Cincelar Nova Peza'">Xestión de Artigo</h2>
+                    <p class="subtitulo-seccion mb-0">Caderno de alta e catalogación de deseños únicos</p>
+                </div>
+
+                <form th:action="@{/producto/admin/guardar}" th:object="${producto}" method="post" enctype="multipart/form-data">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="bloque-campo">
+                        <label for="nombre" class="form-label">
+                            <i class="bi bi-tag-fill"></i> Nome de deseño da peza <span class="indicador-obrigatorio">*</span>
+                        </label>
+                        <input type="text" th:field="*{nombre}" id="nombre" class="form-control-artesano" placeholder="Ex: Pendentes de Prata e Reciclados Ferreiros" required>
+                    </div>
+
+                    <div class="bloque-campo">
+                        <label for="descripcion" class="form-label">
+                            <i class="bi bi-feather"></i> Alma da peza (Descrición detallada)
+                        </label>
+                        <textarea th:field="*{descripcion}" id="descripcion" class="form-control-artesano" rows="4" placeholder="Describe o relato que acompaña á peza..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 bloque-campo">
+                            <label for="precio" class="form-label">
+                                <i class="bi bi-currency-euro"></i> Prezo de venda <span class="indicador-obrigatorio">*</span>
+                            </label>
+                            <div class="wrapper-input">
+                                <input type="number" step="0.01" min="0" th:field="*{precio}" id="precio" class="form-control-artesano" placeholder="0.00" required>
+                                <span class="sufijo">EUR</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 bloque-campo">
+                            <label for="stock" class="form-label">
+                                <i class="bi bi-box-seam-fill"></i> Stock dispoñible no taller <span class="indicador-obrigatorio">*</span>
+                            </label>
+                            <div class="wrapper-input">
+                                <input type="number" min="0" th:field="*{stock}" id="stock" class="form-control-artesano" placeholder="0" required>
+                                <span class="sufijo"><i class="bi bi-layers-half"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 bloque-campo">
+                            <label for="categoria" class="form-label">
+                                <i class="bi bi-fingerprint"></i> Oficio / Disciplina <span class="indicador-obrigatorio">*</span>
+                            </label>
+                            <select th:field="*{categoria}" id="categoria" class="form-select-artesano" required>
+                                <option value="" disabled selected>Selecciona unha disciplina...</option>
+                                <option value="CERAMICA">Cerámica e Barro</option>
+                                <option value="PLATA">Olaría de Prata</option>
+                                <option value="DECORACION">Decoración de Interiores</option>
+                                <option value="Colares">Colares e Gargantillas</option>
+                                <option value="Pendentes">Pendentes e Arracadas</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 bloque-campo">
+                            <label for="seccion" class="form-label">
+                                <i class="bi bi-collection-fill"></i> Sección ou Colección
+                            </label>
+                            <input type="text" th:field="*{seccion}" id="seccion" class="form-control-artesano" placeholder="Ex: MUJER, HOMBRE, Outono Crudo">
+                        </div>
+                    </div>
+
+                    <div class="bloque-campo mb-4">
+                        <label for="file" class="form-label">
+                            <i class="bi bi-image-fill"></i> Ficheiro fotográfico da obra <span class="indicador-obrigatorio">*</span>
+                        </label>
+                        <input type="file" name="file" id="file" class="form-control-artesano" accept="image/*">
+                    </div>
+
+                    <div class="row g-3 pt-4 border-top" style="border-top-color: var(--borde-suave) !important;">
+                        <div th:class="${producto.id != null} ? 'col-md-6 order-md-3' : 'col-sm-6 order-sm-2'">
+                            <button type="submit" class="btn-artesano-principal w-100">
+                                <i class="bi bi-journal-check"></i> Rexistrar no Caderno
+                            </button>
+                        </div>
+                        <div class="col-sm-6 col-md-3 order-md-2" th:if="${producto.id != null}">
+                            <a th:href="@{/producto/admin/eliminar/{id}(id=${producto.id})}" 
+                               class="btn-outline-danger-custom w-100 d-flex align-items-center justify-content-center gap-2" 
+                               onclick="return confirm('¿Está seguro de que desexa eliminar esta peza?');">
+                                <i class="bi bi-trash3-fill"></i> Borrar
+                            </a>
+                        </div>
+                        <div th:class="${producto.id != null} ? 'col-sm-6 col-md-3 order-md-1' : 'col-sm-6 order-sm-1'">
+                            <a th:href="@{/}" class="btn-artesano-volver w-100">
+                                <i class="bi bi-arrow-left"></i> Volver
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

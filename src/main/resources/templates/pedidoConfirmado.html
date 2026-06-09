@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado · Cacharela Artesanía</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* MISMO ESTILO QUE O ÍNDICE */
+        :root {
+            --granate: #8B2B2C;
+            --granate-deep: #6e2122;
+            --rosa: #E4909F;
+            --negro: #1B0E00;
+            --blanco-roto: #EFEDDF;
+            --chocolate: #713F2C;
+            --blanco: #FFFFFF;
+            --ff-serif: "Instrument Serif", "Times New Roman", serif;
+            --ff-sans: "Inter", system-ui, sans-serif;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            font-family: var(--ff-sans);
+            background: var(--blanco-roto);
+            color: var(--negro);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* Fondo difuminado */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1549114671-717551616609?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            filter: blur(15px);
+            z-index: -2;
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(239,237,223,0.94);
+            z-index: -1;
+        }
+        
+        .confirmacion-card {
+            background: var(--blanco);
+            border: 1px solid rgba(27,14,0,0.1);
+            border-radius: 4px;
+            padding: 3rem 2rem;
+            max-width: 560px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        
+        .icono-exito {
+            width: 80px;
+            height: 80px;
+            background: rgba(139,43,44,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .icono-exito i {
+            font-size: 3rem;
+            color: var(--granate);
+        }
+        
+        h1 {
+            font-family: var(--ff-serif);
+            color: var(--granate);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .mensaje {
+            color: var(--chocolate);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .numero-pedido {
+            background: var(--blanco-roto);
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--granate);
+            margin: 1rem 0;
+            border: 1px solid rgba(27,14,0,0.1);
+        }
+        
+        .detalle-texto {
+            font-size: 0.85rem;
+            color: var(--negro);
+            margin: 1.5rem 0;
+            line-height: 1.5;
+        }
+        
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--granate);
+            color: var(--blanco);
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+        }
+        
+        .btn-volver:hover {
+            background: var(--granate-deep);
+            transform: translateY(-2px);
+            color: var(--blanco);
+        }
+        
+        .btn-contactar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--granate);
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: 0.2s;
+            border: 1px solid var(--granate);
+            margin-left: 12px;
+        }
+        
+        .btn-contactar:hover {
+            background: rgba(139,43,44,0.1);
+            color: var(--granate-deep);
+        }
+        
+        @media (max-width: 480px) {
+            .confirmacion-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .botones-group {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .btn-volver, .btn-contactar {
+                justify-content: center;
+                margin-left: 0;
+            }
+        }
+        
+        .footer-mini {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(27,14,0,0.08);
+            font-size: 0.7rem;
+            color: var(--chocolate);
+            text-align: center;
+        }
+        
+        .footer-mini a {
+            color: var(--granate);
+            text-decoration: none;
+        }
+        
+        .footer-mini a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="confirmacion-card">
+    <div class="icono-exito">
+        <i class="bi bi-check-lg"></i>
+    </div>
+    
+    <h1>Compra realizada con éxito!</h1>
+    <p class="mensaje">Graciñas por confiar en <strong>Cacharela Artesanía</strong></p>
+    
+    <!-- Número de pedido (opcional, si viene del backend) -->
+    <div th:if="${pedidoId}" class="numero-pedido">
+        <i class="bi bi-receipt"></i> Pedido #<span th:text="${pedidoId}">0000</span>
+    </div>
+    
+    <div class="detalle-texto">
+        <i class="bi bi-envelope-paper"></i> Enviámosche un correo de confirmación cos detalles da túa compra.<br>
+        En breve comezaremos a preparar as túas pezas únicas feitas a man.
+    </div>
+    
+    <div class="botones-group">
+        <a th:href="@{/}" class="btn-volver">
+            <i class="bi bi-house-door"></i> Seguir mercando
+        </a>
+        <a th:href="@{/contacto}" class="btn-contactar">
+            <i class="bi bi-envelope"></i> Contactar
+        </a>
+    </div>
+    
+    <div class="footer-mini">
+        <i class="bi bi-heart-fill" style="color: var(--granate); font-size: 0.6rem;"></i>
+        <span>Feito a man en Galicia para TI </span>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

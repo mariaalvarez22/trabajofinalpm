@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra · Cacharela Artesanía</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* MISMO ESTILO QUE O ÍNDICE */
+        :root {
+            --granate: #8B2B2C;
+            --granate-deep: #6e2122;
+            --granate-soft: rgba(139,43,44,0.1);
+            --rosa: #E4909F;
+            --negro: #1B0E00;
+            --blanco-roto: #EFEDDF;
+            --chocolate: #713F2C;
+            --blanco: #FFFFFF;
+            --ff-serif: "Instrument Serif", "Times New Roman", serif;
+            --ff-sans: "Inter", system-ui, sans-serif;
+            --container: 1280px;
+            --gutter: clamp(20px, 4vw, 56px);
+            --radius: 4px;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            padding-top: 100px;
+            font-family: var(--ff-sans);
+            background: var(--blanco-roto);
+            color: var(--negro);
+            font-weight: 400;
+            line-height: 1.55;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Fondo difuminado */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1549114671-717551616609?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            filter: blur(15px);
+            z-index: -2;
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(239,237,223,0.94);
+            z-index: -1;
+        }
+        
+        /* HEADER SIMPLE */
+        .header-mini {
+            background: rgba(239,237,223,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(27,14,0,0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-mini .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding-inline: var(--gutter);
+        }
+        
+        .brand-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .brand-name {
+            font-family: var(--ff-serif);
+            font-size: 1.4rem;
+            color: var(--granate);
+            margin: 0;
+            line-height: 1;
+            text-transform: lowercase;
+        }
+        
+        .brand-name small {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: var(--ff-sans);
+        }
+        
+        /* CONTENEDOR PRINCIPAL */
+        .checkout-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px var(--gutter);
+        }
+        
+        .checkout-card {
+            background: var(--blanco);
+            border: 1px solid rgba(27,14,0,0.1);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.06);
+        }
+        
+        .checkout-title {
+            font-family: var(--ff-serif);
+            font-size: 1.8rem;
+            color: var(--granate);
+            margin-bottom: 8px;
+            text-transform: lowercase;
+        }
+        
+        .checkout-subtitle {
+            color: var(--chocolate);
+            font-size: 0.8rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(27,14,0,0.08);
+            padding-bottom: 15px;
+        }
+        
+        /* FORMULARIO */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--negro);
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .form-label i {
+            color: var(--granate);
+            margin-right: 6px;
+        }
+        
+        .form-control {
+            width: 100%;
+            border-radius: var(--radius);
+            border: 1px solid rgba(27,14,0,0.2);
+            background: var(--blanco-roto);
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-family: var(--ff-sans);
+            transition: 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--granate);
+            background: var(--blanco);
+            box-shadow: 0 0 0 3px rgba(139,43,44,0.1);
+        }
+        
+        /* BOTONES */
+        .btn-confirmar {
+            background: var(--granate);
+            color: var(--blanco);
+            border: none;
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-confirmar:hover {
+            background: var(--granate-deep);
+            transform: translateY(-2px);
+        }
+        
+        .btn-volver {
+            background: transparent;
+            color: var(--chocolate);
+            border: 1px solid rgba(27,14,0,0.2);
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 12px;
+        }
+        
+        .btn-volver:hover {
+            background: var(--granate-soft);
+            color: var(--granate);
+            border-color: var(--granate);
+        }
+        
+        /* ALERTAS */
+        .alert-danger {
+            background: rgba(139,43,44,0.08);
+            border-left: 3px solid var(--granate);
+            border-radius: var(--radius);
+            color: var(--granate);
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+            
+            .checkout-card {
+                padding: 24px;
+            }
+            
+            .checkout-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header-mini">
+    <div class="container">
+        <a th:href="@{/}" class="brand-link">
+            <img th:src="@{/images/logoCacha.png}" alt="Logo" class="logo-img">
+            <h1 class="brand-name">cacharela<br><small>artesania</small></h1>
+        </a>
+    </div>
+</header>
+
+<div class="checkout-container">
+    <div class="checkout-card">
+        <h2 class="checkout-title">Finalizar Compra</h2>
+        <p class="checkout-subtitle">
+            <i class="bi bi-truck"></i> Completa os datos de envío para rematar o teu pedido
+        </p>
+        
+        <!-- Mensaje de error -->
+        <div th:if="${error}" class="alert-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> <span th:text="${error}"></span>
+        </div>
+        
+        <!-- Formulario de datos de envío (sin resumen) -->
+        <form th:action="@{/carrito/procesar-pedido}" method="post">
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="bi bi-person"></i> Nome Completo
+                </label>
+                <input type="text" name="nombreEnvio" class="form-control" placeholder="María Rodríguez Pérez" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="bi bi-geo-alt"></i> Dirección de Envío
+                </label>
+                <input type="text" name="direccionEnvio" class="form-control" placeholder="Rúa da Artesanía, 15, 2º" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="bi bi-telephone"></i> Teléfono
+                </label>
+                <input type="tel" name="telefonoEnvio" class="form-control" placeholder="600 000 000" required>
+            </div>
+            
+            <!-- CSRF Token -->
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            
+            <button type="submit" class="btn-confirmar">
+                <i class="bi bi-check-lg"></i> Confirmar Pedido
+            </button>
+            
+            <a th:href="@{/carrito}" class="btn-volver">
+                <i class="bi bi-arrow-left"></i> Volver á bolsa
+            </a>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
